@@ -257,6 +257,8 @@ function moveDrop(drop, isCleanDrop) {
     if (checkCollision(drop, bucket)) {
       clearInterval(fallInterval);
 
+      playCollectSound();
+
       if (isCleanDrop) {
         score++;
         blueStreak++;
@@ -265,6 +267,7 @@ function moveDrop(drop, isCleanDrop) {
           messageBox.textContent =
             "Streak Bonus! " + blueStreak + " clean drops collected in a row!";
           createStreakReward();
+          playStreakSound();
         } else {
           messageBox.textContent = "+1 gallon of clean water! Blue streak: " + blueStreak;
         }
@@ -422,4 +425,51 @@ function createStreakReward() {
   setTimeout(function() {
     reward.remove();
   }, 1500);
+}
+
+// Plays a quick sound when any drop is collected
+function playCollectSound() {
+  const audioContext = new AudioContext();
+  const oscillator = audioContext.createOscillator();
+  const gainNode = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.setValueAtTime(600, audioContext.currentTime);
+
+  gainNode.gain.setValueAtTime(0.15, audioContext.currentTime);
+  gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.15);
+
+  oscillator.connect(gainNode);
+  gainNode.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.15);
+}
+
+// Plays a bigger reward sound when a streak bonus is reached
+function playStreakSound() {
+  const audioContext = new AudioContext();
+
+  const firstNote = audioContext.createOscillator();
+  const secondNote = audioContext.createOscillator();
+  const gainNode = audioContext.createGain();
+
+  firstNote.type = "triangle";
+  secondNote.type = "triangle";
+
+  firstNote.frequency.setValueAtTime(700, audioContext.currentTime);
+  secondNote.frequency.setValueAtTime(950, audioContext.currentTime + 0.12);
+
+  gainNode.gain.setValueAtTime(0.18, audioContext.currentTime);
+  gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.35);
+
+  firstNote.connect(gainNode);
+  secondNote.connect(gainNode);
+  gainNode.connect(audioContext.destination);
+
+  firstNote.start(audioContext.currentTime);
+  firstNote.stop(audioContext.currentTime + 0.15);
+
+  secondNote.start(audioContext.currentTime + 0.12);
+  secondNote.stop(audioContext.currentTime + 0.35);
 }
