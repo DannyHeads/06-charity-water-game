@@ -1,0 +1,310 @@
+/* Charity: water Brand Colors
+
+Primary Colors:
+- Yellow:     #FFC907
+- Blue:       #2E9DF7
+
+Secondary Colors:
+- Light Blue: #8BD1CB
+- Green:      #4FCB53
+- Orange:     #FF902A
+- Red:        #F5402C
+- Dark Green: #159A48
+- Pink:       #F16061
+
+*/
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f7f7f7;
+  color: #222;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.game-wrapper {
+  width: 100%;
+  max-width: 900px;
+  background: white;
+  border: 4px solid #111;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.game-header h1 {
+  font-size: 2.5rem;
+  color: #111;
+}
+
+.game-header p {
+  color: #555;
+  margin-top: 5px;
+}
+
+.game-info {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.info-box {
+  background: #FFC907;
+  border: 3px solid #111;
+  border-radius: 8px;
+  padding: 10px 20px;
+  text-align: center;
+  min-width: 150px;
+}
+
+.info-box span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.info-box strong {
+  display: block;
+  font-size: 1.8rem;
+  margin-top: 5px;
+}
+
+.game-area {
+  position: relative;
+  height: 420px;
+  background: #d9f3ff;
+  border: 4px solid #111;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.countdown {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.85);
+  color: #111;
+  font-size: 3rem;
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.start-instructions {
+  font-size: 1rem;
+  font-weight: bold;
+  max-width: 420px;
+  margin-top: 12px;
+  line-height: 1.4;
+  color: #333;
+}
+
+.bucket {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 80px;
+  height: 100px;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.bucket img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.drop {
+  position: absolute;
+  width: 42px;
+  height: 58px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 5;
+}
+
+.drop.clean {
+  background-image: url("img/Blue_Drop.png");
+}
+
+.drop.polluted {
+  background-image: url("img/Green_Drop.png");
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 18px 0;
+}
+
+.arrow-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+}
+
+button {
+  cursor: pointer;
+  font-weight: bold;
+  border: 3px solid #111;
+  background: white;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.control-button {
+  width: 70px;
+  height: 60px;
+  font-size: 2rem;
+  border-radius: 0;
+}
+
+.control-button:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.control-button:last-child {
+  border-radius: 0 8px 8px 0;
+  border-left: none;
+}
+
+.start-button {
+  background: #FFC907;
+  border-radius: 8px;
+  padding: 18px 28px;
+  font-size: 1rem;
+}
+
+.message-box {
+  text-align: center;
+  background: #8BD1CB;
+  border: 3px solid #111;
+  border-radius: 8px;
+  padding: 15px;
+  font-weight: bold;
+}
+
+.game-footer {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.game-footer a {
+  color: #2E9DF7;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.game-footer a:hover {
+  text-decoration: underline;
+}
+
+.confetti {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  background: #FFC907;
+  opacity: 0.9;
+  animation: fallConfetti 2.5s linear forwards;
+  z-index: 25;
+}
+
+@keyframes fallConfetti {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  100% {
+    transform: translateY(500px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .game-wrapper {
+    padding: 12px;
+  }
+
+  .game-header h1 {
+    font-size: 2rem;
+  }
+
+  .game-info {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .info-box {
+    width: 100%;
+  }
+
+  .game-area {
+    height: 500px;
+  }
+
+  .bucket {
+    width: 75px;
+    height: 95px;
+  }
+
+  .drop {
+    width: 40px;
+    height: 55px;
+  }
+
+  .control-button {
+    width: 70px;
+    height: 65px;
+  }
+
+  .start-button {
+    padding: 18px;
+  }
+
+  .countdown {
+    font-size: 2.5rem;
+  }
+
+  .start-instructions {
+    font-size: 0.95rem;
+    max-width: 300px;
+  }
+}
