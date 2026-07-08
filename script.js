@@ -14,6 +14,7 @@ const messageBox = document.getElementById("messageBox");
 const startButton = document.getElementById("startButton");
 const leftButton = document.getElementById("leftButton");
 const rightButton = document.getElementById("rightButton");
+const difficultySelect = document.getElementById("difficultySelect");
 
 // Game variables
 let score = 0;
@@ -23,6 +24,11 @@ let gameStarted = false;
 
 let bucketPosition = 50;
 let bucketSpeed = 0.85;
+
+let selectedDifficulty = "normal";
+let dropSpawnSpeed = 700;
+let dropFallSpeed = 4;
+let pollutedDropChance = 0.25;
 
 let movingLeft = false;
 let movingRight = false;
@@ -38,6 +44,13 @@ startButton.addEventListener("click", function() {
     restartGame();
   } else {
     startCountdown();
+  }
+});
+
+// Difficulty selection
+difficultySelect.addEventListener("change", function() {
+  if (!gameRunning && !gameStarted) {
+    setDifficulty();
   }
 });
 
@@ -104,10 +117,34 @@ rightButton.addEventListener("touchstart", function(event) {
 leftButton.addEventListener("touchend", stopMoving);
 rightButton.addEventListener("touchend", stopMoving);
 
+// Sets the game difficulty before the game starts
+function setDifficulty() {
+  selectedDifficulty = difficultySelect.value;
+
+  if (selectedDifficulty === "easy") {
+    dropSpawnSpeed = 1000;
+    dropFallSpeed = 3;
+    pollutedDropChance = 0.15;
+    messageBox.textContent = "Easy mode selected. Drops fall slower and fewer polluted drops appear.";
+  } else if (selectedDifficulty === "normal") {
+    dropSpawnSpeed = 700;
+    dropFallSpeed = 4;
+    pollutedDropChance = 0.25;
+    messageBox.textContent = "Normal mode selected.";
+  } else if (selectedDifficulty === "hard") {
+    dropSpawnSpeed = 450;
+    dropFallSpeed = 6;
+    pollutedDropChance = 0.40;
+    messageBox.textContent = "Hard mode selected. Drops fall faster and more polluted drops appear.";
+  }
+}
+
 // Starts countdown before the game begins
 function startCountdown() {
   resetGame();
+  setDifficulty();
 
+  difficultySelect.disabled = true;
   gameStarted = true;
   startButton.textContent = "Restart Game";
 
@@ -141,7 +178,7 @@ function startGame() {
 
   animationFrameId = requestAnimationFrame(updateGame);
 
-  dropSpawnInterval = setInterval(createDrop, 700);
+  dropSpawnInterval = setInterval(createDrop, dropSpawnSpeed);
 
   gameTimerInterval = setInterval(function() {
     timeLeft--;
@@ -184,7 +221,7 @@ function updateGame() {
 function createDrop() {
   const drop = document.createElement("div");
 
-  const isCleanDrop = Math.random() > 0.25;
+  const isCleanDrop = Math.random() > pollutedDropChance;
 
   if (isCleanDrop) {
     drop.classList.add("drop", "clean");
@@ -212,7 +249,7 @@ function moveDrop(drop, isCleanDrop) {
       return;
     }
 
-    dropTopPosition += 4;
+    dropTopPosition += dropFallSpeed;
     drop.style.top = dropTopPosition + "px";
 
     if (checkCollision(drop, bucket)) {
@@ -295,6 +332,7 @@ function endGame() {
     score +
     " people.";
 
+  difficultySelect.disabled = false;
   startButton.textContent = "Play Again";
 }
 
@@ -328,6 +366,7 @@ function resetGame() {
 
   countdownText.textContent = "Press Start";
   startInstructions.style.display = "block";
+  difficultySelect.disabled = false;
 
   messageBox.textContent = "Get ready to collect clean water!";
 }
