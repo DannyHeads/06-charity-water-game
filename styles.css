@@ -269,6 +269,39 @@ button:hover {
   }
 }
 
+.streak-reward {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #FFC907;
+  color: #111;
+  border: 3px solid #111;
+  border-radius: 10px;
+  padding: 16px 24px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  z-index: 35;
+  animation: streakPop 1.5s ease forwards;
+}
+
+@keyframes streakPop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
+  }
+
+  25% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -70%) scale(1);
+    opacity: 0;
+  }
+}
+
 /* Mobile layout */
 @media (max-width: 600px) {
   body {
@@ -322,5 +355,10 @@ button:hover {
   .start-instructions {
     font-size: 0.95rem;
     max-width: 300px;
+  }
+
+  .streak-reward {
+    font-size: 1rem;
+    padding: 12px 18px;
   }
 }

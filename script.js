@@ -5,6 +5,7 @@ console.log("JavaScript file is linked correctly.");
 const gameArea = document.getElementById("gameArea");
 const bucket = document.getElementById("bucket");
 const scoreDisplay = document.getElementById("score");
+const streakDisplay = document.getElementById("streak");
 const timerDisplay = document.getElementById("timer");
 const countdownDisplay = document.getElementById("countdown");
 const countdownText = document.getElementById("countdownText");
@@ -18,6 +19,7 @@ const difficultySelect = document.getElementById("difficultySelect");
 
 // Game variables
 let score = 0;
+let blueStreak = 0;
 let timeLeft = 30;
 let gameRunning = false;
 let gameStarted = false;
@@ -257,13 +259,23 @@ function moveDrop(drop, isCleanDrop) {
 
       if (isCleanDrop) {
         score++;
-        messageBox.textContent = "+1 gallon of clean water!";
+        blueStreak++;
+
+        if (blueStreak % 5 === 0) {
+          messageBox.textContent =
+            "Streak Bonus! " + blueStreak + " clean drops collected in a row!";
+          createStreakReward();
+        } else {
+          messageBox.textContent = "+1 gallon of clean water! Blue streak: " + blueStreak;
+        }
       } else {
         score--;
-        messageBox.textContent = "-1 gallon! Polluted water collected!";
+        blueStreak = 0;
+        messageBox.textContent = "-1 gallon! Polluted water collected! Streak reset.";
       }
 
       scoreDisplay.textContent = score;
+      streakDisplay.textContent = blueStreak;
       drop.remove();
     }
 
@@ -328,9 +340,9 @@ function endGame() {
   messageBox.textContent =
     "You managed to collect " +
     score +
-    " gallons of water, which could help provide clean water awareness for " +
-    score +
-    " people.";
+    " gallons of water with a final blue streak of " +
+    blueStreak +
+    ".";
 
   difficultySelect.disabled = false;
   startButton.textContent = "Play Again";
@@ -339,6 +351,7 @@ function endGame() {
 // Resets the game
 function resetGame() {
   score = 0;
+  blueStreak = 0;
   timeLeft = 30;
   bucketPosition = 50;
   gameRunning = false;
@@ -347,6 +360,7 @@ function resetGame() {
   movingRight = false;
 
   scoreDisplay.textContent = score;
+  streakDisplay.textContent = blueStreak;
   timerDisplay.textContent = timeLeft;
   bucket.style.left = bucketPosition + "%";
 
@@ -362,6 +376,11 @@ function resetGame() {
   const allConfetti = document.querySelectorAll(".confetti");
   allConfetti.forEach(function(confetti) {
     confetti.remove();
+  });
+
+  const allRewards = document.querySelectorAll(".streak-reward");
+  allRewards.forEach(function(reward) {
+    reward.remove();
   });
 
   countdownText.textContent = "Press Start";
@@ -389,4 +408,18 @@ function celebrateWin() {
       confetti.remove();
     }, 3000);
   }
+}
+
+// Creates a quick reward animation for every 5 blue drops collected in a row
+function createStreakReward() {
+  const reward = document.createElement("div");
+
+  reward.classList.add("streak-reward");
+  reward.textContent = "Clean Water Streak!";
+
+  gameArea.appendChild(reward);
+
+  setTimeout(function() {
+    reward.remove();
+  }, 1500);
 }
